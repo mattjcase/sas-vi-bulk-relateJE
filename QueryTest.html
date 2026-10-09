@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0" />
+		<script src="/SASJobExecution/resources/sap/ui/thirdparty/jquery.js"></script> 
+		<script src="/SASJobExecution/resources/dynamic.min.js"></script>
+		<title>Search driver</title>
+		<style>
+			iframe {
+				width: 90dvw;
+				height: 50dvh;
+			}
+			.formElement {
+				padding: 10px;
+			}
+			.formElement label {
+				font-weight: bold;
+				min-width: 150px;
+				display: inline-block;
+			}
+
+			.formElement select {
+				min-width: 200px;
+			}
+		</style>
+	</head>
+	<body onload="SASDynamic.init()">
+		<h1>Enter search query</h1>
+		<form action="/SASJobExecution/">
+			<input
+				type="hidden"
+				name="_program"
+				value="$PROGRAM$" />
+			<input
+				type="hidden"
+				name="_action"
+				value="execute" />
+			<input
+				type="hidden"
+				name="_action"
+				value="wait" />
+			<div class="formElement">
+				<label for="src_id">Enter entity id</label>
+				<input type="text" id="src_id" name="src_id"><p>
+				<label for="query">Enter query</label>
+				<input type="text" id="query" name="query">
+			</div>
+			<br />
+			<div class="formElement">
+				<input
+					type="submit"
+					value="Submit search" />
+			</div>
+		</form>
+		<iframe id="results"> </iframe>
+		<script>
+			$('form').on('submit', (event) => {
+				event.preventDefault()
+				const urlParams = $('form').serialize()
+				const url = `/SASJobExecution/?${urlParams}`
+				$('#results').attr('src', url)
+		})
+	
+		</script>
+	</body>
+</html>
