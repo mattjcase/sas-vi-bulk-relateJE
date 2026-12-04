@@ -205,10 +205,11 @@ options minoperator;
             by ordinal_results;
             last_ord=lag(ordinal_results);
             /* */
-            length row_class $25 disabled $8 total_lnk 8;
+            length row_class $25 disabled $8 total_lnk 8 base_url $100;
             row_class='unlinked';
             disabled=' ';
             total_lnk=&tot_links;
+            base_url="&base_url";
             if total_lnk > 0 then do;
                 if id in (&linked_objs.) then do;
                     row_class='linked';
@@ -222,7 +223,7 @@ options minoperator;
                 put '<td width="100px" align="center"><input type="checkbox" class="form-checkbox" id="cb_' ordinal_results+(-1) '" name="cb_' ordinal_results+(-1) '" value="' type +(-1) '+' id+(-1) '" ' disabled+(-1) '></td>';
                 put '<td><table>';
                 put '<tr><th align="left" width="250px">' typeLabel+(-1) '</th><td>';
-                put '<a href="&base_url./SASVisualInvestigator/index.html?continue#/document/' type+(-1) '/' Label+(-1) '" target="_blank">';
+                put '<a href="' base_url+(-1) '/SASVisualInvestigator/index.html?continue#/document/' type+(-1) '/' id+(-1) '" target="_blank">';
                 put Label+(-1);
                 put '</a></td></tr>';
                 /*put '<tr><th></th><td></td></tr>';*/
