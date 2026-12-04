@@ -1,0 +1,23 @@
+hr {
+	top-margin: 0px;
+	bottom-margin: 0px;
+}
+table {
+	table-layout: fixed;
+	width: 90%;
+	margin: 2px auto 2px auto;
+	padding: 5px;
+	border-collapse: collapse;
+}
+td, th {
+	padding: 1px;
+}
+.linked {
+	background-color: #d1e7dd;
+}
+.unlinked {
+	background-color: #ddddff;
+}
+.error {
+	background-color: #ffdddd;
+}
