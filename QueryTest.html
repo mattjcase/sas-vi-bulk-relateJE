@@ -11,7 +11,7 @@
 		<style>
 			iframe {
 				width: 90dvw;
-				height: 50dvh;
+				height: 90dvh;
 			}
 			.formElement {
 				padding: 10px;
@@ -29,7 +29,7 @@
 	</head>
 	<body onload="SASDynamic.init()">
 		<h1>Enter search query</h1>
-		<form action="/SASJobExecution/">
+		<form id="search" action="/SASJobExecution/">
 			<input
 				type="hidden"
 				name="_program"
@@ -52,17 +52,33 @@
 			<div class="formElement">
 				<input
 					type="submit"
-					value="Submit search" />
+                    id="submitDiv"
+					value="Submit search" disabled />
 			</div>
 		</form>
 		<iframe id="results"> </iframe>
 		<script>
+            routeurl = parent.document.querySelectorAll(`[route-url^="/doc"]`)[0].getAttribute("route-url").slice(-36)
+            document.querySelector(`[id="src_id"]`).setAttribute("value",routeurl)
 			$('form').on('submit', (event) => {
 				event.preventDefault()
 				const urlParams = $('form').serialize()
 				const url = `/SASJobExecution/?${urlParams}`
 				$('#results').attr('src', url)
-		})
+	    	})
+
+            const textInput = document.getElementById('query');
+            const submitButton = document.getElementById('submitDiv');
+
+            // 3. Listen for changes in the text field
+            textInput.addEventListener('input', () => {
+                // .trim() ensures spaces alone won't enable the button
+                if (textInput.value.trim() === '') {
+                    submitButton.disabled = true;
+                } else {
+                    submitButton.disabled = false;
+                }
+            });
 	
 		</script>
 	</body>
