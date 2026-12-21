@@ -3,7 +3,9 @@
 %global srcentitytype;
 %global query_start;
 %global query_limit;
+%global je_cont_location;
 %put &=src_id;
+%put &=je_cont_location;
 
 %put here in pt2;
 %put _ALL_;
@@ -122,7 +124,8 @@
         file _webout;
         put '<html>';
         put '<head>';
-        put '<link rel="stylesheet" href="/SASJobExecution/?_file=/Public/JE/QueryStyle.css">';
+        /*put '<link rel="stylesheet" href="/SASJobExecution/?_file=/Public/JE/QueryStyle.css">';*/
+        put %unquote(%str(%'<link rel="stylesheet" href="/SASJobExecution/?_file=&je_cont_location./QueryStyle.css">%'));
         put '</head>';
         put '<body>';
         put '<h1>Link Results</h1>';
@@ -154,7 +157,8 @@
         %end;
         put '</table><hr>';
         put '<form id="cbform" action="/SASJobExecution/">';
-        put '<input	type="hidden" name="_program" value="/Public/JE/QueryTest" />';
+        /*put '<input	type="hidden" name="_program" value="/Public/JE/QueryTest" />';*/
+        put %unquote(%str(%'<input	type="hidden" name="_program" value="&je_cont_location./QueryTest" />%'));
         put '<input	type="hidden" name="_action" value="wait" />';
         put %unquote(%str(%'<input type="hidden" name="src_id" value="&src_id" />%'));
         put %unquote(%str(%'<input type="hidden" name="query" value="&query" />%'));

@@ -184,19 +184,23 @@ options minoperator;
             file _webout;
             put '<html>';
             put '<head>';
-            put '<link rel="stylesheet" href="/SASJobExecution/?_file=/Public/JE/QueryStyle.css">';
+            /*put '<link rel="stylesheet" href="/SASJobExecution/?_file=/Public/JE/QueryStyle.css">';*/
+            put %unquote(%str(%'<link rel="stylesheet" href="/SASJobExecution/?_file=&je_cont_location./QueryStyle.css">%'));
             put '</head>';
             put '<body>';
-            put '<script type="text/javascript" src="/SASJobExecution/?_file=/Public/JE/QueryCode.js" defer></script>';
+            /*put '<script type="text/javascript" src="/SASJobExecution/?_file=/Public/JE/QueryCode.js" defer></script>';*/
+            put %unquote(%str(%'<script type="text/javascript" src="/SASJobExecution/?_file=&je_cont_location./QueryCode.js" defer></script>%'));
             put %unquote(%str(%'<h1>Search Results (&hit_cnt)</h1>%'));
             put '<form id="cbform" action="/SASJobExecution/">';
-            put '<input	type="hidden" name="_program" value="/Public/JE/QueryTest_pt2" />';
+            /*put '<input	type="hidden" name="_program" value="/Public/JE/QueryTest_pt2" />';*/
+            put %unquote(%str(%'<input	type="hidden" name="_program" value="&je_cont_location./QueryTest_pt2" />%'));
             put '<input	type="hidden" name="_action" value="wait" />';
             put %unquote(%str(%'<input type="hidden" name="src_id" value="&src_id" />%'));
             put %unquote(%str(%'<input type="hidden" name="srcentitytype" value="&srcentitytype" />%'));
             put %unquote(%str(%'<input type="hidden" name="query" value="&query" />%'));
             put %unquote(%str(%'<input type="hidden" name="query_start" value="&query_start" />%'));
             put %unquote(%str(%'<input type="hidden" name="query_limit" value="&query_limit" />%'));
+            put %unquote(%str(%'<input type="hidden" name="je_cont_location" value="&je_cont_location" />%'));
             put '<table><tr><td><table>';
         run;
         data _null_;
@@ -250,7 +254,8 @@ options minoperator;
                 prev_disabled='disabled';
             %end;
             put '<form id="prev" action="/SASJobExecution/">';
-            put '<input	type="hidden" name="_program" value="/Public/JE/QueryTest" />';
+            /*put '<input	type="hidden" name="_program" value="/Public/JE/QueryTest" />';*/
+            put %unquote(%str(%'<input	type="hidden" name="_program" value="&je_cont_location./QueryTest" />%'));
             put '<input	type="hidden" name="_action" value="wait" />';
             put %unquote(%str(%'<input type="hidden" name="src_id" value="&src_id" />%'));
             put %unquote(%str(%'<input type="hidden" name="query" value="&query" />%'));
@@ -268,7 +273,8 @@ options minoperator;
                 next_disabled='disabled';
             %end;
             put '<form id="next" action="/SASJobExecution/">';
-            put '<input	type="hidden" name="_program" value="/Public/JE/QueryTest" />';
+            /*put '<input	type="hidden" name="_program" value="/Public/JE/QueryTest" />';*/
+            put %unquote(%str(%'<input	type="hidden" name="_program" value="&je_cont_location./QueryTest" />%'));
             put '<input	type="hidden" name="_action" value="wait" />';
             put %unquote(%str(%'<input type="hidden" name="src_id" value="&src_id" />%'));
             put %unquote(%str(%'<input type="hidden" name="query" value="&query" />%'));
