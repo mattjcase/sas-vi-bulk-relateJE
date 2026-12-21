@@ -22,8 +22,11 @@ This Job Execution can be deployed by importing the files to the SAS Content fol
 To use this Job Execution in SAS Visual Investigator:
 1. On your entity page, add an IFrame control object.
 2. For the URL, follow this example:
+
    a. https://sasserver.demo.sas.com/SASJobExecution/?_program=/Public/JE/BulkRelate
+   
    b. Ensure that the base URL is correct (e.g. sasserver.demo.sas.com
+   
    c. Ensure the program location is correct (default: /Public/JE)
 
 This Job Execution will allow users to enter queries to find entities that can be related to the reporting entity. Ensure that these relationships are set up. Query results will provide a list of relatable entities, allowing selections of unrelated entities to be related in bulk to the source reporting entity, while preventing duplicate relationships.
