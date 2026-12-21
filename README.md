@@ -1,5 +1,5 @@
 # sas-vi-bulk-relateJE
-This repository provides Job Execution code that can be used to relate entities in bulk to a target entity.
+This repository provides Job Execution code that can be used to relate entities in bulk to a target entity. This was driven by a use case to easily relate multiple objects to a reporting entity for dissemination. This can therefore be paired with a print/document template to create consistent reports summarizing entities related to a particular avenue of research or investigation.
 
 This Job Execution can be deployed by importing the files to the SAS Content folder.
 
